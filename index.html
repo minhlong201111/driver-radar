@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b35"><meta name="description" content="Bản đồ hỗ trợ tài xế: vị trí khi mở, điểm dịch vụ, nhật ký tự nhập và gợi ý minh bạch.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css"><title>Driver Radar AI</title>
+</head>
+<body>
+<header><div class="brand"><span class="radar">◎</span><div><b>Driver Radar</b><small>Trợ lý cá nhân · dữ liệu do bạn nhập</small></div></div><button id="locate" class="primary">Lấy vị trí</button></header>
+<main>
+  <div id="notice" role="status">Bấm “Lấy vị trí” để xem vị trí hiện tại. GPS chỉ được hỏi khi bạn bấm.</div>
+  <section class="map-card"><div id="map" aria-label="Bản đồ"></div><div class="map-actions"><button id="nearby">Tìm điểm dịch vụ gần đây</button><button id="clearPins" class="quiet">Xóa điểm trên bản đồ</button></div></section>
+  <section class="grid">
+    <article class="card"><h2>Gợi ý tiếp theo</h2><div id="recommendation" class="recommend">Hãy lấy vị trí và ghi nhận một vài chuyến hoặc báo cáo khu vực để bắt đầu.</div><p class="muted">Gợi ý dùng khoảng cách đến điểm dịch vụ và nhật ký do bạn nhập. Đây không phải dữ liệu nhu cầu hay dự báo khách trực tiếp.</p></article>
+    <article class="card"><h2>Ghi nhận khu vực</h2><p class="muted">Chọn báo cáo ngắn cho vị trí hiện tại. Không lưu tọa độ chính xác.</p><div class="row"><select id="reportType"><option value="quiet">Vắng</option><option value="some">Có dấu hiệu hoạt động</option><option value="pickup">Tôi vừa đón khách</option></select><button id="saveReport">Lưu ghi nhận</button></div><label>Ghi chú (không bắt buộc)<input id="reportNote" maxlength="120" placeholder="Ví dụ: gần cổng bệnh viện"></label></article>
+    <article class="card"><h2>Ghi chuyến xe</h2><p class="muted">Chỉ lưu thông tin bạn nhập trên thiết bị này; không lấy dữ liệu từ ứng dụng tài xế.</p><div class="row"><select id="tripOutcome"><option value="pickup">Có đón khách</option><option value="empty">Chạy rỗng / chưa có khách</option></select><button id="saveTrip">Lưu chuyến</button></div></article>
+    <article class="card"><div class="title-row"><h2>Nhật ký trên máy này</h2><button id="export" class="quiet">Tải bản sao</button></div><div id="stats" class="stats"></div><div id="logs" class="logs"></div><button id="deleteData" class="danger">Xóa toàn bộ nhật ký</button></article>
+  </section>
+  <footer>Vị trí hiện tại chỉ giữ trong bộ nhớ khi trang đang mở. Nhật ký lưu trong trình duyệt trên điện thoại. Bản đồ và tìm điểm cần Internet; không gửi nhật ký cho máy chủ.</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="app.js"></script>
+</body></html>
